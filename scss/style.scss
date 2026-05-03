@@ -13,38 +13,102 @@ body {
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
   padding: 20px;
-  min-height: 100vh;
-  border:4px solid red;
-}
-
-.column {
-  background: white;
-  border-radius: 12px;
-  padding: 16px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-}
-
-.column__header {
+   min-height: 100vh;
+  // border:4px solid red;
+  & .column {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+      // border: 2px dashed #ccc;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    & .column__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    & .column__title {
+      margin: 0;
+      font-size: 20px;
+    }
+    
+   & .column__add-btn {
+      border: none;
+      background: #222;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  & .task {
+  background: #f0f0f0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 10px;
+  transition: all 0.2s ease;
+  cursor: grab;
+
+&:hover {
+  background: #e4e4e4;
+}
+&:active {
+    cursor: grabbing;
+  transform: scale(0.98);
+}
+.task__actions {
+  display: flex;
+  gap: 6px;
+
+  & .task__delete-btn,
+  & .task__edit-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .task__delete-btn {
+  color: #e74c3c;
+
+  &:hover {
+    background: rgba(231, 76, 60, 0.1);
+    transform: scale(1.1);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+.task__edit-btn {
+  color: #3498db;
+
+  &:hover {
+    background: rgba(52, 152, 219, 0.1);
+    transform: scale(1.1);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+}
+}
+}
 }
 
-.column__title {
-  margin: 0;
-  font-size: 20px;
-}
 
-.column__add-btn {
-  border: none;
-  background: #222;
-  color: white;
-  padding: 8px 12px;
-  border-radius: 8px;
-  cursor: pointer;
-}
+
 
 .column__tasks {
   min-height: 120px;

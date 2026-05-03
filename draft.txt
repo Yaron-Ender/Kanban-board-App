@@ -1,0 +1,2 @@
+- add option to toggle between full height of the column and to short hieght base on the content
+
